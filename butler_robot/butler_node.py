@@ -25,6 +25,8 @@ class Butler(Node):
 
         self.nav = ActionClient(self, NavigateToPose, 'navigate_to_pose')
         self.status_pub = self.create_publisher(String, 'butler/status', 10)
+        self.list_pubs = {name: self.create_publisher(String, f'butler/{name}', 10)
+                          for name in ('orders', 'robot_orders', 'on_board')}
         self.create_subscription(String, 'butler/order', self.on_order, 10)
         self.create_subscription(String, 'butler/confirm', self.on_confirm, 10)
         self.create_subscription(String, 'butler/cancel', self.on_cancel, 10)
@@ -46,6 +48,9 @@ class Butler(Node):
     def report(self, text):
         self.get_logger().info(text)
         self.status_pub.publish(String(data=text))
+        self.list_pubs['orders'].publish(String(data=str(self.orders)))
+        self.list_pubs['robot_orders'].publish(String(data=str(self.robot_orders)))
+        self.list_pubs['on_board'].publish(String(data=str(sorted(self.on_board))))
 
     # ---------------- inputs ----------------
     def on_order(self, msg):

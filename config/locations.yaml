@@ -1,0 +1,10 @@
+#cafe locations in the map frame
+/**:
+  ros__parameters:
+    use_sim_time: true
+    locations:
+      home:    [ 0.3,  2.4,   0.0 ]
+      kitchen: [ 2.5,  1.0,   0.0 ]
+      table1:  [-1.4,  1.0,   2.36]
+      table2:  [-2.4, -1.4,  -2.36]
+      table3:  [ 0.3, -0.75, -1.57]
